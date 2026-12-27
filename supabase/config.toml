@@ -1,0 +1,4 @@
+project_id = "streakmate"
+
+[functions.planner-push]
+verify_jwt = false

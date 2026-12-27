@@ -1,0 +1,98 @@
+import assert from 'node:assert/strict'
+import {chromium} from 'playwright'
+import sharp from 'sharp'
+
+const origin='http://127.0.0.1:5173'
+const browser=await chromium.launch({channel:'chrome'})
+const stamp=Date.now()
+async function account(label){
+  const context=await browser.newContext({viewport:{width:390,height:850},timezoneId:'UTC'})
+  const username=label.toLowerCase()+stamp
+  async function call(action,data,status=200){
+    const response=await context.request.post(origin+'/api/'+action,{headers:{Origin:origin},data})
+    const result=await response.json()
+    assert.equal(response.status(),status,JSON.stringify(result))
+    return result
+  }
+  const signup=await call('signup',{email:username+'@example.test',password:'test-password'})
+  await call('save',{profile:{username,display_name:label,private:true,bio:''}})
+  const page=await context.newPage()
+  page.setDefaultTimeout(8000)
+  page.on('dialog',dialog=>dialog.accept())
+  return {id:signup.user.id, page,username,call,run:(operation,payload,status)=>call('challenges',{operation,...payload},status)}
+}
+
+try{
+  const host=await account('GroupHost'), friend=await account('GroupGuest'), outsider=await account('GroupOther')
+  await host.call('friends',{operation:'send',target:friend.id})
+  await friend.call('friends',{operation:'accept',target:host.id})
+  const {today}=await host.run('list')
+  const page=host.page,member=friend.page
+  await page.goto(origin+'/challenges')
+  await page.getByRole('button',{name:'New challenge'}).click()
+  await page.getByLabel('Challenge name').fill('Walk together')
+  assert.equal(await page.getByLabel('Goal days').count(),0)
+  assert.equal(await page.getByLabel('End date').count(),0)
+  await page.getByRole('button',{name:'Create challenge'}).click()
+  await page.waitForURL(/\/challenges\/[a-f0-9-]+$/)
+  const challengeId=page.url().split('/').at(-1)
+  await page.getByRole('heading',{name:'Walk together'}).waitFor()
+  await outsider.run('detail',{challengeId},400)
+  await outsider.run('join',{challengeId},400)
+  await host.run('invite',{challengeId,memberId:outsider.id},400)
+
+  await member.goto(origin+'/alerts')
+  await page.getByRole('combobox',{name:'Friend',exact:true}).selectOption(friend.id)
+  await page.getByRole('button',{name:'Send invitation'}).click()
+  await page.getByText('Invitation sent.').waitFor()
+  await member.getByRole('link',{name:'View challenge'}).waitFor()
+  await page.getByRole('button',{name:'Cancel invitation'}).click()
+  await page.getByText('Invitation cancelled.').waitFor()
+  assert.equal(await friend.run('unread'),0)
+  await host.run('invite',{challengeId,memberId:friend.id})
+  await friend.run('decline',{challengeId})
+  assert.equal((await friend.run('list')).challenges.length,0)
+  await host.run('invite',{challengeId,memberId:friend.id})
+  await member.getByRole('link',{name:'View challenge'}).click()
+  await member.getByRole('heading',{name:"You're invited"}).waitFor()
+  assert.equal(await member.getByRole('list',{name:'Challenge leaderboard'}).count(),0)
+  await member.getByRole('button',{name:'Join challenge'}).click()
+  await member.getByRole('heading',{name:'Challenge leaderboard'}).waitFor()
+  assert.equal(await friend.run('unread'),0)
+
+  await page.getByRole('button',{name:'Tick today'}).click()
+  await page.getByRole('heading',{name:'Done today'}).waitFor()
+  await host.run('tick',{challengeId,day:today})
+  let detail=await host.run('detail',{challengeId})
+  assert.deepEqual(detail.scores.map(row=>[row.id,row.days,row.rank]),[[host.id,1,1],[friend.id,0,null]])
+  const photo=await sharp({create:{width:80,height:60,channels:3,background:'#9b61ff'}}).png().toBuffer()
+  await member.locator('input[type=file]').setInputFiles({name:'walk.png',mimeType:'image/png',buffer:photo})
+  await member.getByAltText('Selected challenge photo').waitFor()
+  await member.getByRole('button',{name:'Tick today'}).click()
+  await member.getByRole('heading',{name:'Done today'}).waitFor()
+  detail=await host.run('detail',{challengeId})
+  assert.equal(detail.scores.every(row=>row.days===1&&row.rank===1),true)
+  await page.getByRole('list',{name:'Challenge leaderboard'}).getByRole('button',{name:'View photo'}).click()
+  await page.getByAltText('Challenge check-in photo').waitFor()
+  await outsider.run('proof',{challengeId,memberId:friend.id,day:today},400)
+  await member.getByRole('button',{name:'Undo tick'}).click()
+  await member.getByRole('heading',{name:'Today’s check-in'}).waitFor()
+  assert.equal((await host.run('detail',{challengeId})).scores.find(row=>row.id===friend.id).days,0)
+  await page.goto(origin+'/challenges')
+  await page.getByRole('button',{name:'Done today'}).waitFor()
+  await page.getByText('1 day in a row · 1 day completed').waitFor()
+  await host.run('untick',{challengeId,day:today})
+  await page.reload()
+  await page.getByRole('button',{name:'Tick today'}).click()
+  await page.getByRole('button',{name:'Done today'}).waitFor()
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await member.getByRole('button',{name:'Leave challenge'}).click()
+  await member.waitForURL(/\/challenges$/)
+  assert.equal((await host.run('detail',{challengeId})).scores.length,1)
+  await host.run('invite',{challengeId,memberId:friend.id})
+  await friend.run('join',{challengeId})
+  await host.call('friends',{operation:'block',target:friend.id})
+  await friend.run('detail',{challengeId},400)
+  assert.equal((await host.run('detail',{challengeId})).scores.length,1)
+  console.log('Name-only challenges, daily ticks, optional photos, undo, invitations and standings passed.')
+}finally{await browser.close()}

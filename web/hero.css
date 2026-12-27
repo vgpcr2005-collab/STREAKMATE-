@@ -1,0 +1,58 @@
+main{--mx:0;--my:0}
+aside .scene{position:absolute;inset:auto -3% -1% -3%;height:66%;padding:0;perspective:900px;pointer-events:none}
+.scene svg.absolute{width:100%;height:100%;mask-image:none;right:auto;transition:transform .45s ease-out;transform:translate3d(calc(var(--mx)*-16px),calc(var(--my)*-10px),0)}
+.medal{position:absolute;top:19%;left:65%;width:clamp(50px,7vw,112px);aspect-ratio:1;translate:-50% -50%;perspective:520px;transform:translate3d(calc(var(--mx)*28px),calc(var(--my)*18px),0);transition:transform .45s ease-out}
+.coin{position:absolute;inset:0;transform-style:preserve-3d;animation:float 6s ease-in-out infinite}
+.coin i,.face{position:absolute;inset:0;border-radius:50%;background:linear-gradient(155deg,#fff1ac,#e78428 46%,#ae4315 72%,#ffc459)}
+.coin i:first-child{box-shadow:0 9px 35px #ff882ea6}
+.face{transform:translateZ(7px);display:grid;place-items:center;background:linear-gradient(135deg,#fffad3 15%,#ffcc52 39%,#fff69d 53%,#fb9427 90%);border:2px solid #ffef9b;box-shadow:inset 1px 2px 3px white;overflow:hidden}
+.face:before{content:"";position:absolute;inset:9%;border-radius:50%;background:linear-gradient(155deg,#ed8b20,#ffda52);box-shadow:inset 1px 3px 4px #ae481a99,0 2px 2px #fff8c9}
+.face svg{width:66%;height:66%;filter:drop-shadow(0 3px 1px #ca571c)}
+.face:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#fff9,transparent 64%);animation:shine 6s infinite}
+.medal b{position:absolute;width:18%;height:24%;background:#fffbd8;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);top:5%;left:108%;animation:twinkle 2.6s ease-in-out infinite}
+.medal b:nth-of-type(2){top:72%;left:-30%;animation-delay:-1s}
+.medal b:nth-of-type(3){top:-21%;left:-9%;width:11%;animation-delay:-2s}
+@keyframes float{0%,100%{transform:translateY(6px) rotateZ(-12deg) rotateY(-32deg) rotateX(9deg)}50%{transform:translateY(-8px) rotateZ(8deg) rotateY(29deg) rotateX(-10deg)}}
+@keyframes shine{0%,29%{translate:-110%}52%,100%{translate:110%}}
+@keyframes twinkle{50%{scale:.3;opacity:.4}}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}}
+form{animation:enter .35s ease-out}
+.primary:hover{transform:translateY(-2px)}
+.primary:active{transform:scale(.98)}
+@media(max-width:760px){
+ aside .scene{height:109%;left:27%;right:-4%}
+ aside .scene svg.absolute{width:100%;height:100%;mask-image:linear-gradient(90deg,transparent,black 43%)}
+ .medal{top:24%;width:min(10vw,5svh)}
+ .coin{scale:.86}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.scene svg.absolute,.medal{transform:none}.face:after{display:none}}
+section{perspective:1300px;background:radial-gradient(ellipse at 32% 15%,#231b393f,transparent 64%),#101016}
+.panel{animation:arrive .55s cubic-bezier(.17,.8,.34,1);transform-style:preserve-3d}
+@keyframes arrive{from{opacity:0;transform:translateZ(-100px) rotateY(14deg) translateY(12px)}}
+.emblem{width:68px;height:68px;perspective:400px;position:relative;margin:0 0 22px -4px}
+.emblem:after{content:"";position:absolute;inset:95% 15% -4%;border-radius:50%;box-shadow:0 0 12px #9265ff99;background:#7246f4;filter:blur(6px)}
+.cube{position:absolute;top:10px;left:10px;width:46px;height:46px;transform-style:preserve-3d;animation:spinCube 16s infinite cubic-bezier(.64,.03,.27,1)}
+.cube div{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(140deg,#b79aff,#7547ea 80%);border-radius:9px;border:1px solid #dacbff91;box-shadow:inset 0 1px 3px #fff6;backface-visibility:hidden}
+.cube div:nth-child(even){background:linear-gradient(150deg,#7442e7,#41249a)}
+.cube div:nth-child(5){background:#c5afff}
+@keyframes spinCube{
+0%,15%{transform:rotateX(-16deg) rotateY(-22deg)}
+25%,40%{transform:translateY(-6px) rotateX(-21deg) rotateY(-110deg)}
+50%,65%{transform:rotateX(-14deg) rotateY(-202deg)}
+75%,90%{transform:translateY(-6px) rotateX(-21deg) rotateY(-290deg)}
+100%{transform:rotateX(-16deg) rotateY(-382deg)}}
+.avatar{position:relative;overflow:visible;transform:perspective(400px) rotateY(calc(var(--mx)*25deg));transition:transform .4s;box-shadow:0 10px 32px #6333fa55}
+.avatar img{border-radius:100%}
+.avatar:after{content:"";position:absolute;inset:-5px;border-radius:100%;padding:3px;background:conic-gradient(#b394ff,#ffc683,#fe8a95,#8254fb,#b394ff);mask:linear-gradient(black 0 0) content-box,linear-gradient(black 0 0);mask-composite:exclude;animation:ring 6s linear infinite}
+@keyframes ring{to{transform:rotate(360deg)}}
+.field,.box,.primary{transition:transform .3s,box-shadow .3s,border-color .3s}
+.field:focus-within{transform:perspective(650px) translateZ(6px)}
+.primary:hover{transform:perspective(500px) translateZ(6px) rotateX(5deg);box-shadow:0 5px #4929aa,0 14px 32px #7448ee44}
+.primary:active{transform:translateY(2px);box-shadow:none}
+@media(max-width:760px){
+aside{background:linear-gradient(150deg,#2b1d60,#6942ac 54%,#ff9d87)}
+aside>div.relative{font-size:clamp(16px,5vw,22px);padding:20px 16px}
+aside .scene svg.absolute{mask-image:linear-gradient(90deg,transparent,black 53%)}
+.emblem{scale:.74;transform-origin:left center;margin-bottom:8px;margin-top:-14px}
+}
+@media(prefers-reduced-motion:reduce){.cube{transform:rotateX(-16deg) rotateY(-22deg)}.avatar{transform:none}}

@@ -1,0 +1,68 @@
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+import sharp from 'sharp'
+const browser=await chromium.launch({channel:'chrome'})
+const page=await browser.newPage()
+page.setDefaultTimeout(7000)
+const name='tester'+Date.now(),email=name+'@example.test'
+const click=text=>page.getByText(text,{exact:true}).last().click()
+const fill=(field,value)=>page.fill('[name='+field+']',value)
+const credentials=async()=>{await fill('email',email);await fill('password',name)}
+page.on('pageerror',console.error)
+try{
+await page.goto('http://127.0.0.1:5173')
+await page.waitForSelector('button.primary:enabled')
+for(const width of [1280,768,375]){
+ await page.setViewportSize({width,height:820})
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ await page.waitForTimeout(700);if(width===375)await sharp(await page.screenshot()).resize(300).png().toFile('.local/mobile.png');if(width===1280)await sharp(await page.screenshot()).resize(640).png().toFile('.local/desktop.png')
+}
+await click('Create account')
+await credentials()
+await click('Create account')
+await fill('display_name','Testing')
+await fill('username',name)
+await page.setInputFiles('input[type=file]','.local/desktop.png')
+await page.waitForSelector('img')
+await click('Save profile')
+await page.getByRole('button',{name:/^More/}).click()
+await page.getByRole('link',{name:'Profile',exact:true}).click()
+await click('Edit profile')
+await fill('bio','Saved bio')
+await page.uncheck('[name=private]')
+await click('Save profile')
+await page.waitForSelector('text=Visible to members')
+await click('Sign out')
+await credentials()
+await click('Sign in')
+await page.getByRole('heading',{name:'Today',exact:true}).waitFor()
+await page.getByRole('button',{name:/^More/}).click()
+await page.getByRole('link',{name:'Profile',exact:true}).click()
+await page.waitForSelector('text=Saved bio')
+await page.reload()
+await page.waitForSelector('img')
+await click('Sign out')
+await page.waitForSelector('text=Welcome back')
+if(process.env.TEST_RECOVERY){
+ await click('Forgot password?')
+ await fill('email',email)
+ await click('Send reset link')
+ await page.waitForSelector('[role=alert]')
+ const {readFileSync}=await import('node:fs')
+ const link=readFileSync('.local/server.log','utf8').split('\n').find(line=>line.includes(email)).trim().split(' ').pop()
+ await page.goto(link)
+ await fill('password',name+'2')
+ await click('Update password')
+ await page.waitForSelector('text=Password updated. Sign in again.')
+ await credentials()
+ await fill('password',name+'2')
+ await click('Sign in')
+ await page.getByRole('button',{name:/^More/}).click()
+ await page.getByRole('link',{name:'Profile',exact:true}).click()
+ await page.waitForSelector('text=Saved bio')
+ await click('Sign out')
+ console.log('Recovery passed')
+}
+console.log('Passed signup, upload, edit, privacy, login, refresh, logout and viewport checks')
+}finally{await browser.close()}
+

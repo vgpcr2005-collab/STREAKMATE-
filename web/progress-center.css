@@ -1,0 +1,61 @@
+.progress-page { display:grid; gap:17px; }
+.progress-heading,.progress-section-heading,.board-tabs,.board-controls,.board-range {
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+}
+.progress-heading,.progress-section-heading,.board-controls { justify-content:space-between; }
+.progress-heading .raised { display:inline-flex; align-items:center; gap:7px; }
+.progress-section-heading h3 { font-size:1.16rem; font-weight:750; }
+.progress-section-heading span,.board-note { font-size:.85rem; color:#cbb7da; }
+.level-card,.badge-card,.board-row,.progress-rules,.board-empty {
+  background:linear-gradient(145deg,#332443,#20172e 75%);
+  border:1px solid #5b4372; border-radius:15px; padding:14px;
+  box-shadow:0 5px #110c1b,inset 0 1px #ffffff20;
+}
+.level-card { display:flex; align-items:center; gap:19px; min-width:0; padding:20px;
+  background:radial-gradient(ellipse at 15% 35%,#a56de65e,transparent 58%),linear-gradient(120deg,#4d3170,#271b3c);
+}
+.level-orb,.badge-emblem { display:grid; place-items:center; flex:none; width:58px; height:58px;
+  border-radius:17px; background:linear-gradient(145deg,#be94f8,#6234b4); box-shadow:0 5px #47297c,inset 0 1px #fff6;
+}
+.level-orb { background:linear-gradient(150deg,#f9c589,#9c5183); box-shadow:0 5px #623b68,inset 0 1px #fff7; color:#fff3dc;
+  animation:progress-float 4s ease-in-out infinite;
+}
+@keyframes progress-float{50%{transform:perspective(300px) rotateY(17deg) translateY(-4px)}}
+.level-info { display:grid; gap:4px; flex:1; min-width:0; }
+.level-info strong { font-size:clamp(1.5rem,4vw,2.1rem); line-height:1.1; }
+.level-title { font-weight:650; color:#ffd8ad; }
+.level-info progress { width:100%; height:12px; margin:5px 0; accent-color:#c29aff; }
+.level-info span:last-child { font-size:.84rem; color:#e4d4f4; }
+.badge-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:12px; }
+.badge-card { display:grid; align-content:start; gap:9px; }
+.badge-card.earned { border-color:#ad82d7; background:linear-gradient(145deg,#513570,#302141); }
+.badge-card:not(.earned) .badge-emblem { background:linear-gradient(145deg,#655677,#433850); box-shadow:0 4px #30223a,inset 0 1px #ffffff28; }
+.badge-card h4 { font-weight:750; }
+.badge-card p { font-size:.84rem; }
+.badge-state { display:inline-flex; align-items:center; gap:5px; color:#c5b7d3; font-size:.77rem; }
+.earned .badge-state { color:#ffe0a9; }
+.progress-rules summary { cursor:pointer; color:#d4b9ff; font-weight:650; }
+.progress-rules ul { list-style:disc; padding-left:22px; margin-top:10px; color:#d8cbe3; font-size:.87rem; }
+.progress-rules li+li { margin-top:4px; }
+.profile-progress { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin:14px 0; border:1px solid #62477c;
+  background:linear-gradient(135deg,#38274e,#22182f); padding:11px; border-radius:12px; box-shadow:0 4px #140c1e,inset 0 1px #fff2; }
+.profile-progress svg { color:#ffd096; }
+.profile-progress strong { margin-left:auto; color:#ffe0bc; }
+.board-controls select { display:block; width:100%; min-width:140px; padding:6px 9px; border:1px solid #65487c;
+  border-radius:9px; background:#221932; color:#fff5ff; margin-top:5px; }
+.board-range { justify-content:center; text-align:center; }
+.board-list { display:grid; gap:10px; }
+.board-row { display:grid; grid-template-columns:auto auto minmax(0,1fr) auto; align-items:center; gap:12px; }
+.board-row.own { border-color:#a675e5; }
+.board-row .friend-avatar { width:38px; height:38px; border-radius:11px; }
+.board-rank { display:grid; place-items:center; width:33px; height:33px; background:#20162d; border-radius:9px; font-weight:750; }
+.board-rank.first { background:linear-gradient(135deg,#ffdca4,#b8724d); color:#2d1830; box-shadow:0 3px #754056; }
+.board-member p { font-size:.8rem; }
+.board-score { display:flex; align-items:center; gap:5px; color:#ffe0b0; white-space:nowrap; font-size:.89rem; }
+@media(max-width:420px) {
+  .board-row { gap:7px; padding:9px; }
+  .board-row .friend-avatar { width:31px; height:31px; }
+  .board-rank { width:25px; }
+  .level-card { gap:13px; padding:15px; }
+}
+@media(prefers-reduced-motion:reduce) { .level-orb { animation:none; } }

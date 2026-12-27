@@ -1,0 +1,17 @@
+.today-page,.today-grid { display:grid; gap:14px; min-width:0; }
+.today-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.today-hero,.today-card {
+  display:grid; gap:12px; padding:15px; min-width:0; border:1px solid #5e4476; border-radius:15px;
+  background:linear-gradient(145deg,#372648,#21182e); box-shadow:0 5px #130d1d,inset 0 1px #fff2;
+}
+.today-hero { display:flex; align-items:center; justify-content:space-between; background:linear-gradient(135deg,#52336e,#251a3b); }
+.today-hero h2 { margin-bottom:4px; }
+.today-heading,.today-heading h3,.today-card li,.today-card button,.today-done { display:flex; align-items:center; gap:6px; }
+.today-heading,.today-card li { justify-content:space-between; min-width:0; }
+.today-heading h3 { font-weight:750; }
+.today-heading a,.today-card p,.today-card .raised { font-size:.8rem; }
+.today-card li { padding:8px 0; border-top:1px solid #564169; }
+.today-card li>div { min-width:0; }
+.today-card .raised,.today-done { flex:none; }
+.today-done { color:#c3f7d7; }
+@media(max-width:550px){ .today-grid { grid-template-columns:1fr; } }

@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict'
+import {chromium} from 'playwright'
+
+const origin='http://127.0.0.1:5173'
+const browser=await chromium.launch({channel:'chrome'})
+const stamp=Date.now()
+async function account(prefix){
+  const context=await browser.newContext({viewport:{width:390,height:850},timezoneId:'Asia/Kolkata'})
+  const username=prefix+stamp
+  async function call(action,data,status=200){
+    const response=await context.request.post(origin+'/api/'+action,{headers:{Origin:origin},data})
+    const result=await response.json()
+    assert.equal(response.status(),status,JSON.stringify(result))
+    return result
+  }
+  const signup=await call('signup',{email:username+'@example.test',password:'test-password'})
+  await call('save',{profile:{username,display_name:prefix,private:true,bio:''}})
+  return {id:signup.user.id,context,call,planner:(operation,payload,status)=>call('planner',{operation,...payload},status)}
+}
+
+try{
+  const owner=await account('planuser'), other=await account('planother')
+  assert.deepEqual((await owner.planner('list',{scope:'daily'})).items,[])
+  await owner.call('friends',{operation:'send',target:other.id})
+  await other.call('friends',{operation:'accept',target:owner.id})
+  const page=await owner.context.newPage()
+  page.setDefaultTimeout(8000)
+  page.on('dialog',dialog=>dialog.accept())
+  const response=await page.goto(origin+'/planner')
+  assert.match(response.headers()['content-type'],/text\/html/)
+  await page.getByRole('heading',{name:'Planner',exact:true}).waitFor()
+  await page.getByRole('textbox',{name:'Task',exact:true}).fill('Send the update')
+  await page.getByRole('button',{name:'Add task',exact:true}).click()
+  const task=page.getByRole('checkbox',{name:'Send the update',exact:true})
+  await task.click()
+  await page.getByText('1 of 1 tasks done',{exact:true}).waitFor()
+  assert.equal(await task.getAttribute('aria-checked'),'true')
+  await page.reload()
+  await page.getByText('1 of 1 tasks done',{exact:true}).waitFor()
+  assert.equal(await task.getAttribute('aria-checked'),'true')
+  const first=await owner.planner('list',{scope:'daily'})
+  assert.equal(first.items[0].progress,1)
+  await owner.planner('create',{scope:'daily',startsOn:'2000-01-01',title:'Stale date'},400)
+  await owner.planner('step',{id:first.items[0].id,delta:-1},400)
+  await other.planner('tick',{id:first.items[0].id,checked:false},400)
+  await other.planner('delete',{id:first.items[0].id},400)
+  assert.deepEqual((await other.planner('list',{scope:'daily'})).items,[])
+
+  await page.getByRole('button',{name:'Edit Send the update'}).click()
+  await page.getByRole('textbox',{name:'Edit task name'}).fill('Send Friday update')
+  await page.getByRole('button',{name:'Save',exact:true}).click()
+  const renamed=page.getByRole('checkbox',{name:'Send Friday update',exact:true})
+  await renamed.waitFor()
+  await renamed.click()
+  await page.getByText('0 of 1 tasks done',{exact:true}).waitFor()
+  await page.getByRole('button',{name:'Next day'}).click()
+  await page.getByText('No tasks for this day yet.').waitFor()
+  await page.getByRole('textbox',{name:'Task',exact:true}).fill('Tomorrow task')
+  await page.getByRole('button',{name:'Add task',exact:true}).click()
+  await page.getByRole('checkbox',{name:'Tomorrow task'}).waitFor()
+  await page.getByRole('button',{name:'Today',exact:true}).click()
+  await renamed.waitFor()
+  assert.equal(await page.getByRole('checkbox',{name:'Tomorrow task'}).count(),0)
+
+  await page.getByRole('button',{name:'Weekly Targets',exact:true}).click()
+  await page.getByRole('textbox',{name:'Weekly target',exact:true}).fill('Read chapters')
+  await page.getByRole('spinbutton',{name:'Target count'}).fill('3')
+  await page.getByRole('button',{name:'Add target',exact:true}).click()
+  await page.getByRole('button',{name:'Increase Read chapters'}).click()
+  await page.getByText('1 / 3',{exact:true}).waitFor()
+  const weekly=page.getByRole('checkbox',{name:'Read chapters',exact:true})
+  await weekly.click()
+  await page.getByText('1 of 1 targets done',{exact:true}).waitFor()
+  await page.getByText('3 / 3',{exact:true}).waitFor()
+  await weekly.click()
+  await page.getByText('1 / 3',{exact:true}).waitFor()
+  await page.getByRole('button',{name:'Next week'}).click()
+  await page.getByText('No targets for this week yet.').waitFor()
+  await page.getByRole('button',{name:'This week',exact:true}).click()
+  await weekly.waitFor()
+  const week=await owner.planner('list',{scope:'weekly'})
+  assert.equal(new Date(week.from+'T00:00:00Z').getUTCDay(),1)
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+
+  await page.getByRole('button',{name:'Delete Read chapters'}).click()
+  await page.getByText('No targets for this week yet.').waitFor()
+  assert.deepEqual((await owner.planner('list',{scope:'weekly'})).items,[])
+  assert.equal((await owner.call('progress',{operation:'summary'})).xp,0)
+  console.log('Planner tasks, saved ticks, weekly progress, dates and account privacy passed.')
+}finally{await browser.close()}

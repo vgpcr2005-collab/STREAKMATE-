@@ -1,0 +1,71 @@
+.challenge-page,.challenge-card,.challenge-form { display:grid; gap:15px; }
+.challenge-title,.challenge-actions,.challenge-inline,.challenge-title p,.challenge-invite {
+  display:flex; align-items:center; gap:9px; flex-wrap:wrap;
+}
+.challenge-title { justify-content:space-between; }
+.challenge-page h3 { font-size:1.12rem; font-weight:750; }
+.challenge-page h4 { font-size:.88rem; font-weight:700; }
+.challenge-page button,.challenge-page .raised { display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+.challenge-card,.challenge-hero {
+  border:1px solid #5b4376; border-radius:16px; padding:17px;
+  background:linear-gradient(150deg,#332342,#1b1528 80%);
+  box-shadow:0 5px #0f0b17,inset 0 1px #fff2;
+}
+.challenge-hero { display:flex; align-items:center; gap:17px;
+  background:radial-gradient(ellipse at 9% 36%,#ac76df60,transparent 58%),linear-gradient(135deg,#4b3268,#261a3b);
+}
+.challenge-emblem {
+  width:66px; height:66px; border-radius:19px; flex:none; display:grid; place-items:center;
+  background:linear-gradient(140deg,#b894f1,#6c3cc0); color:#fff0d4;
+  box-shadow:0 5px #42256d,inset 0 2px #ffffff65; animation:challenge-float 5s ease-in-out infinite;
+}
+@keyframes challenge-float { 50% { transform:perspective(290px) rotateY(-14deg) translateY(-4px); } }
+.challenge-hero h2 { margin:4px 0; }
+.challenge-hero p,.challenge-title p { font-size:.87rem; }
+.challenge-state {
+  width:max-content; display:inline-flex; font-size:.76rem; font-weight:700;
+  color:#efdafa; padding:3px 9px; border-radius:999px; background:#301e4b; border:1px solid #8460ad;
+}
+.challenge-page label { min-width:0; }
+.challenge-page label>input:not([type=checkbox],[type=file]),.challenge-page select {
+  display:block; width:100%; margin-top:5px; min-height:40px; padding:7px 10px;
+  border:1px solid #5d4771; border-radius:9px; background:#20182a; color:#f8f2ff;
+}
+.challenge-form,.challenge-invite { animation:none; }
+.challenge-description { white-space:pre-wrap; }
+.challenge-invite { align-items:flex-end; }
+.challenge-invite label { flex:1 1 180px; }
+.challenge-link { justify-self:start; }
+.challenge-done,.challenge-page button.challenge-ticked:disabled { color:#c5f6d9; }
+.challenge-done { display:inline-flex; align-items:center; gap:5px; font-weight:700; }
+.challenge-tick-flame { color:#fff3d5; fill:#ffad63; filter:drop-shadow(0 2px 2px #543078); }
+.challenge-page button.challenge-ticked:disabled { opacity:1; cursor:default; background:#244536; border-color:#5ba47c; }
+.challenge-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+.challenge-stats div { display:grid; padding:9px; border-radius:10px; background:#241a32; border:1px solid #554069; }
+.challenge-stats strong { color:#ffdaac; font-size:1.4rem; }
+.challenge-stats span { color:#ddc9ea; font-size:.76rem; }
+.challenge-history,.challenge-proof { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.challenge-history>div { display:grid; justify-items:start; gap:4px; }
+.challenge-history>div>span { display:grid; place-items:center; width:36px; height:36px; border-radius:8px; background:#21172e; color:#c6b3d8; }
+.challenge-history>div>span.challenge-history-done { background:#2c533e; color:#c2f6d5; }
+.challenge-history small { font-size:.72rem; color:#cfbddb; }
+.challenge-proof img { display:block; max-width:min(100%,220px); max-height:180px; object-fit:contain; border-radius:8px; }
+.challenge-scores .challenge-proof { grid-column:2/-1; }
+.challenge-pending { display:grid; gap:10px; border-top:1px solid #513b65; padding-top:11px; }
+.challenge-scores { display:grid; gap:9px; }
+.challenge-scores li { display:grid; grid-template-columns:auto auto minmax(0,1fr) auto; align-items:center; gap:9px;
+  border:1px solid #513a63; background:#22182f; padding:9px; border-radius:11px; box-shadow:0 3px #140d1e;
+}
+.challenge-scores li.own { border-color:#a47ed8; }
+.challenge-rank { width:29px; height:29px; display:grid; place-items:center; background:#3b2852; border-radius:7px; font-weight:750; }
+.challenge-scores .friend-avatar { width:34px; height:34px; border-radius:10px; }
+.challenge-person p { font-size:.8rem; }
+.challenge-days { color:#ffdbac; white-space:nowrap; }
+.challenge-empty { justify-items:start; }
+@media(max-width:430px){
+  .challenge-card,.challenge-hero { padding:13px; }
+  .challenge-hero { gap:11px; }
+  .challenge-emblem { width:47px; height:47px; }
+  .challenge-emblem svg { width:24px; }
+}
+@media(prefers-reduced-motion:reduce){ .challenge-emblem { animation:none; } }

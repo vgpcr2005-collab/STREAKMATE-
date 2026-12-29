@@ -1,3 +1,4 @@
+import {celebrate} from './Studio'
 import React,{useEffect,useState} from 'react'
 import {useSearchParams} from 'react-router-dom'
 import {Bell,CalendarDays,Check,ChevronLeft,ChevronRight,ListTodo,Minus,Pencil,Plus,Target,Trash2} from 'lucide-react'
@@ -67,6 +68,7 @@ function PlannerItem({item,onChange}){
     setError('')
     try{
       const updated=await planner(operation,{id:item.id,...details})
+      if(!completed&&updated&&updated.progress===updated.target&&['tick','step'].includes(operation))celebrate()
       onChange(operation==='delete'?null:updated,item.id)
       if(operation==='edit')setEditing(false)
     }catch(error){setError(error.message)}

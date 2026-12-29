@@ -42,6 +42,8 @@ if(!env.VITE_SUPABASE_URL){
  await db.exec(readFileSync('analytics.sql','utf8'))
  await db.exec(readFileSync('planner.sql','utf8'))
  await db.exec(readFileSync('planner-reminders.sql','utf8'))
+ await db.exec(readFileSync('studio.sql','utf8'))
+ await db.exec(readFileSync('world.sql','utf8'))
  const one=async(sql,...params)=>(await db.query(sql,params)).rows[0]
  const accountFor=hash=>one('select id,email from auth.users join sessions on uid=id where hash=$1 and sessions.expires>now()',hash)
  const streams=new Set()
@@ -128,7 +130,7 @@ if(!env.VITE_SUPABASE_URL){
      return fail(error.code==='P0001'?error.message:'Could not load analytics. Try again.')
    }
  }
- if(['chat','habits','activity','progress','challenges','planner','reminders'].includes(action)){
+ if(['world','studio','chat','habits','activity','progress','challenges','planner','reminders'].includes(action)){
  if(!user)return res.status(401).json({message:'Sign in to continue.'})
  const {operation,...payload}=req.body
  try{
@@ -140,6 +142,8 @@ if(!env.VITE_SUPABASE_URL){
    const data=await db.transaction(async tx=>{
      await tx.query("select set_config('streakmate.user_id',$1,true)",[user.id])
      const statement={
+       world:'select public.world_action($1,$2::jsonb) as data',
+       studio:'select public.studio_action($1,$2::jsonb) as data',
        chat:'select public.chat_action($1,$2::jsonb) as data',
        habits:'select public.habit_action($1,$2::jsonb) as data',
        activity:'select public.activity_action($1,$2::jsonb) as data',
@@ -151,6 +155,7 @@ if(!env.VITE_SUPABASE_URL){
      const result=await tx.query(statement,[operation,JSON.stringify(payload)])
      return result.rows[0].data
    })
+   if(action==='studio'&&operation==='nudge')notify(user.id,payload.peer)
    if(action==='chat'&&data&&['send','read','delete'].includes(operation))notify(user.id,payload.peer)
    if((action==='activity'||action==='challenges')&&data?.recipients?.length){
      const recipients=new Set(data.recipients)

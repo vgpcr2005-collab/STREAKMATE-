@@ -1,0 +1,48 @@
+﻿.teddy-page{display:block;min-height:100dvh;background:#35264f}
+.teddy-page>p{padding:3rem}
+.bear-room,.nursery{position:fixed;inset:0;overflow:hidden}
+.bear-room{isolation:isolate;background:#efd7d4;user-select:none}
+.nursery{z-index:-2;background:radial-gradient(ellipse at 45% 43%,#ffead7 2%,transparent 68%),linear-gradient(124deg,#b494d9,#efb9c2 57%,#ba86b3);transition:filter 1s}
+.nursery:before{position:absolute;content:"";inset:0 0 25%;background:radial-gradient(#fff6 1.5px,transparent 2px) 0 0/42px 42px;mask-image:linear-gradient(black,transparent)}
+.bear-window{position:absolute;left:-3%;top:8%;width:34%;height:51%;border-radius:50% 50% 18px 18px / 38% 38% 18px 18px;background:linear-gradient(#8164cb,#ffc3ae 80%);border:clamp(9px,1.4vw,24px) solid #fff1dc;box-shadow:inset 5px 8px 14px #47265b55,0 9px #cb90a5,0 24px 54px #fff4baaf;overflow:hidden}
+.bear-window:before{content:"";position:absolute;background:#fff4be;box-shadow:0 0 28px #fff4be;top:19%;right:22%;width:24%;aspect-ratio:1;border-radius:50%}
+.bear-window i,.bear-window b{position:absolute;border-radius:50%;width:156%;height:80%;top:57%;left:-26%;background:linear-gradient(155deg,#c387bf,#9059a8);transform:rotate(-18deg)}
+.bear-window b{left:-65%;top:67%;transform:rotate(24deg);background:#8655a9}
+.bear-window:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 47%,#ffe5ca 47% 51%,transparent 51%),linear-gradient(transparent 52%,#ffe5ca 52% 55%,transparent 55%)}
+.bear-floor{position:absolute;inset:72% 0 0;background:repeating-linear-gradient(0deg,#7b406511 0 2px,transparent 3px 5vh),linear-gradient(#de927a,#ffd1a7 45%,#ebb180);box-shadow:0 -1vh #cc888c,0 -2.5vh #ffe9cd,0 -4vh 7vh #803e7133}
+.bear-mat{position:absolute;top:81%;left:50%;width:min(102vw,110dvh);height:min(22dvh,42vw);border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#7239479e,transparent 40%),radial-gradient(ellipse,#ed9bae 53%,#fff0cd 54% 57%,#ec96a6 58% 65%,#ffbfb8 66%);box-shadow:0 6px #cd687c,0 12px 26px #88476855}
+.bear-shelf{position:absolute;top:42%;right:4%;width:21%;height:2.5%;border-radius:12px;background:#ffe0b5;box-shadow:0 6px #b87771,0 12px 18px #7c46655c}
+.bear-shelf i{position:absolute;bottom:95%;height:390%;width:12%;left:12%;border-radius:5px;background:linear-gradient(90deg,#7864c1,#a092ff);box-shadow:inset 0 -12px #ffffff42}
+.bear-shelf i:nth-child(2){left:24%;height:490%;background:#ffd078}
+.bear-shelf i:nth-child(3){left:38%;height:320%;transform:rotate(-12deg);background:#7dcfb9}
+.bear-shelf b{position:absolute;bottom:100%;right:10%;width:31%;aspect-ratio:1;background:radial-gradient(circle at 34% 20%,#fff6b1,#ffb13d);clip-path:polygon(50% 0,65% 31%,100% 37%,75% 62%,80% 99%,50% 82%,20% 99%,25% 62%,0 37%,35% 31%);filter:drop-shadow(0 2px 3px #fff)}
+.bear-plant{position:absolute;bottom:23%;right:6%;width:min(15vw,19dvh);height:24%;filter:drop-shadow(0 8px 6px #63406644)}
+.bear-plant b{position:absolute;inset:58% 12% 0;border-radius:10% 10% 33% 33%;background:linear-gradient(110deg,#fff8da,#e0a2a4);border-top:9px solid #ffeedb}
+.bear-plant i{position:absolute;bottom:29%;height:66%;width:36%;left:31%;border-radius:100% 12% 90% 24%;background:linear-gradient(90deg,#398477,#88d593);transform-origin:bottom;transform:rotate(-48deg)}
+.bear-plant i:nth-child(2){transform:rotate(40deg)}
+.bear-plant i:nth-child(3){transform:rotate(-7deg);background:linear-gradient(90deg,#4fac84,#b0e685)}
+.bear-view{position:absolute;left:50%;bottom:calc(19dvh - min(9.15dvh,14vw));transform:translateX(-50%);width:min(100%,85dvh);height:min(80dvh,122vw)}
+.teddy-page .sky-scene.bear-stage,.teddy-page .bear-stage canvas{width:100%;height:100%;background:none;border:0;box-shadow:none;overflow:visible;touch-action:none;cursor:pointer}
+.teddy-page .bear-stage:before{display:none}
+.teddy-page .bear-icon{position:absolute;width:48px;height:48px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid #fff9;color:#582f60;background:linear-gradient(150deg,#fffefa,#ffdfd9);box-shadow:inset 0 2px #fff,0 4px #b0708c,0 10px 20px #5f2b7133;z-index:3;backdrop-filter:blur(10px)}
+.bear-back,.bear-shop{top:max(20px,env(safe-area-inset-top))}
+.bear-back{left:20px}.bear-shop{right:20px}
+.teddy-page .bear-mic{bottom:max(3dvh,env(safe-area-inset-bottom));left:50%;margin-left:-31px;width:62px;height:62px;color:#fff;background:linear-gradient(145deg,#b588ff,#7844da);box-shadow:inset 0 2px #e7d8ff,0 5px #593294,0 8px 22px #742e6966}
+.teddy-page .bear-mic.record{background:linear-gradient(#ff7d93,#df285f);animation:breathe-mic 1s infinite alternate}
+@keyframes breathe-mic{to{outline:9px solid #ff426336}}
+.napping .nursery{filter:brightness(.56) hue-rotate(-42deg)}
+.napping .bear-view canvas{filter:brightness(.8)}
+.bear-room dialog{width:min(92vw,380px);max-height:85dvh;margin:auto;background:#261c36;color:white;border:1px solid #ffffff55;border-radius:24px;padding:20px;box-shadow:0 20px 50px #47214066}
+.bear-room dialog::backdrop{background:#29123470;backdrop-filter:blur(5px)}
+.bear-room dialog .sm-card{margin-top:15px;background:#382653;color:#fff}
+.bear-room dialog p{font-size:14px;color:#f0defc}
+.bear-error,.bear-bubble{position:absolute;padding:10px 16px;background:#fffaf5;color:#62354e;border-radius:22px;font-size:14px;box-shadow:0 5px #72446040;pointer-events:none}
+.bear-error{bottom:15%;width:min(85vw,360px);left:50%;transform:translateX(-50%)}
+.bear-bubble{top:3%;left:12%;font-weight:700;border-bottom-right-radius:2px}
+.bear-hearts{pointer-events:none;position:absolute;inset:0;color:#ec4976}
+.bear-hearts svg{position:absolute;left:19%;top:55%;animation:bear-love 1.25s ease-out infinite}
+.bear-hearts svg:nth-child(2){left:74%;top:45%;animation-delay:-.5s}
+.bear-hearts svg:last-child{left:28%;top:40%;animation-delay:-.8s}
+@keyframes bear-love{from{transform:translateY(16px) scale(.45);opacity:0}35%{opacity:1}to{transform:translateY(-65px) rotate(18deg);opacity:0}}
+@media(max-aspect-ratio:4/5){.bear-window{top:6%;height:38%;width:50%;left:-8%}.bear-shelf{top:29%;width:31%}.bear-plant{right:-3%;height:18%}.bear-bubble{top:-3%}}
+@media(max-height:520px){.teddy-page .bear-mic{left:auto;right:20px;bottom:18px;width:46px;height:46px}}

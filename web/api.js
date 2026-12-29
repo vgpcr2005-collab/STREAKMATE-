@@ -3,6 +3,13 @@ const url=import.meta.env.VITE_SUPABASE_URL
 export const cloud=url&&createClient(url,import.meta.env.VITE_SUPABASE_ANON_KEY)
 function check({data,error}){if(error)throw Error(error.code==='23505'?'Username already taken.':error.message);return data}
 export async function api(action,input={}){
+ const result=await request(action,input)
+ if(action==='habits'&&['checkin','restore','create','archive'].includes(input.operation)){
+   window.dispatchEvent(new Event('studio-refresh'))
+ }
+ return result
+}
+async function request(action,input){
  if(!cloud){
  const r=await fetch('/api/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)})
  const data=await r.json()
@@ -20,9 +27,9 @@ export async function api(action,input={}){
  if(!session)return {}
  const user=session.user,id=user.id,bucket=storage.from('avatars')
  if(action==='analytics')return check(await cloud.rpc('analytics_action',{payload:input}))
- if(['chat','habits','activity','progress','challenges','planner','reminders'].includes(action)){
+ if(['world','studio','chat','habits','activity','progress','challenges','planner','reminders'].includes(action)){
    const {operation,...payload}=input
-   const name={chat:'chat_action',habits:'habit_action',activity:'activity_action',progress:'progress_action',
+   const name={world:'world_action',studio:'studio_action',chat:'chat_action',habits:'habit_action',activity:'activity_action',progress:'progress_action',
      challenges:'challenge_action',planner:'planner_action',reminders:'reminder_action'}[action]
    return check(await cloud.rpc(name,{operation,payload}))
  }

@@ -1,0 +1,64 @@
+﻿.sky-nav,.sky-settings,.sky-warning,.sky-pill,.sky-toast,.sky-friend{border:1px solid var(--sm-line);border-radius:17px;background:var(--sm-surface);padding:12px}
+.sky-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:8px;margin-bottom:12px;box-shadow:0 5px var(--sm-shadow)}
+.today-page .sky-nav{margin:0}
+.sky-nav a{display:grid;justify-items:center;gap:6px;padding:9px 0;font-size:12px;border-radius:12px;color:var(--sm-accent)}
+.sky-nav a svg{width:21px;height:21px;filter:drop-shadow(0 3px 1px #0003)}
+.sky-nav a:nth-child(3n+1) svg{color:#48cdb0}
+.sky-nav a:nth-child(3n+2) svg{color:#ec7eb1}
+.sky-nav a:nth-child(3n) svg{color:#eba345}
+.sky-nav a:is(:hover,[aria-current=page]){background:var(--sm-lift);box-shadow:inset 0 1px #ffffff32,0 3px var(--sm-shadow);transform:translateY(-2px)}
+.sky-pill{padding:6px 11px;font-size:12px;font-weight:700;color:var(--sm-accent)}
+.sky-friend,.sky-photo{display:grid;gap:9px;min-width:0}
+.sky-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sky-grid img{width:100%;max-height:330px;object-fit:contain;background:var(--sm-bg);border-radius:12px}
+.sky-photo{align-content:start}
+.sky-photo p{font-size:13px}
+.sky-recap{width:min(40%,170px);border-radius:14px;box-shadow:0 6px 18px #0003}
+.sky-toast{position:sticky;top:72px;z-index:3;text-align:center;color:var(--sm-accent)}
+.sky-warning{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.sky-warning svg{color:#f6a255;flex:none}
+.sky-settings{padding:8px 14px;font-size:13px}
+.sky-settings summary{cursor:pointer;color:var(--sm-accent);font-weight:600}
+.sky-settings .sm-actions{margin:14px 0}
+.sky-scene{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;border:1px solid #ffffff59;background:linear-gradient(#6d7de4,#a5dcff 48%,#ffcdab);box-shadow:0 7px var(--sm-shadow),inset 0 2px #fffa}
+.sky-scene.night{background:radial-gradient(ellipse at 75% 35%,#9548ac66,transparent 60%),linear-gradient(#131735,#3f3685 58%,#df8ab9)}
+.sky-scene.night:before{content:'';position:absolute;inset:0;background:radial-gradient(#fff9 1px,transparent 1.7px) 0 0/71px 53px,radial-gradient(#fffb 1px,transparent 1.5px) 13px 14px/97px 89px}
+.sky-scene canvas{display:block;width:100%;height:clamp(280px,40vw,440px);position:relative;cursor:grab;touch-action:pan-y}
+.sky-scene canvas:active{cursor:grabbing}
+.sky-scene button,.sky-scene small{position:absolute;bottom:13px;right:13px}
+.sky-scene small{left:13px;right:auto;color:white!important;background:#231534ad;padding:5px 9px;font-size:11px;border-radius:14px}
+.sky-sun{width:13%;aspect-ratio:1;border-radius:50%;position:absolute;top:10%;right:12%;background:#fff9bb;box-shadow:0 0 36px #ffe594}
+.night .sky-sun{background:#ffecdf;box-shadow:0 0 32px #fdbca3aa}
+.sky-cloud{background:#ffffff66;position:absolute;left:5%;top:33%;width:20%;height:5%;border-radius:80px;filter:blur(2px);animation:sky-drift 14s ease-in-out infinite alternate}
+.sky-cloud:after,.sky-cloud:before{position:absolute;content:'';background:inherit;border-radius:100%;width:45%;height:210%;bottom:0;left:12%}
+.sky-cloud:after{left:44%;height:145%}
+.sky-cloud.far{top:67%;left:72%;animation-direction:alternate-reverse}
+@keyframes sky-drift{to{transform:translateX(55%)}}
+.sky-spinner{position:relative;margin:12px auto;filter:drop-shadow(0 8px 0 #41236e)}
+.sky-spinner>div{width:210px;height:210px;border:6px solid #ffcf74;border-radius:50%;display:grid;place-items:center;transition:transform 3s cubic-bezier(.15,.65,.15,1);background:repeating-conic-gradient(from -30deg,#703ccc 0 60deg,#b04686 60deg 120deg)}
+.sky-spinner b{position:absolute;color:white;font-size:19px}
+.sky-spinner:before{content:'';position:absolute;top:-8px;left:91px;border-top:24px solid #ffe5ae;border-inline:14px solid transparent;z-index:2}
+.sky-spinner:after{content:'★';position:absolute;inset:36%;border-radius:50%;display:grid;place-items:center;background:#ffcc73;color:#8f4312;font-size:28px}
+.sm-bar{position:sticky;z-index:8;top:10px;gap:6px;padding:10px 14px;border:1px solid var(--sm-line);border-radius:20px;background:color-mix(in srgb,var(--sm-bg) 76%,transparent);backdrop-filter:blur(22px);box-shadow:inset 0 1px #ffffff25,0 6px 22px #14092e24}
+main aside .sky-weather{position:absolute;inset:0;pointer-events:none;overflow:hidden;padding:0;perspective:600px}
+.sky-weather i{position:absolute;width:3px;height:3px;border-radius:100%;background:#fff;box-shadow:0 0 9px white;animation:sky-twinkle 3s infinite alternate;translate:calc(var(--mx)*24px*var(--depth)) calc(var(--my)*24px*var(--depth));scale:calc(var(--depth)*.4)}
+.sky-weather.Rain i{height:22px;width:1px;animation:sky-fall 1.7s linear infinite}
+.sky-weather.Snow i{width:6px;height:6px;animation:sky-fall 12s linear infinite}
+@keyframes sky-twinkle{from{opacity:.08}to{opacity:.96}}
+@keyframes sky-fall{from{transform:translate(50px,-280vh)}to{transform:translate(-55px,280vh)}}
+.sm-card.sm-focus.sky-full,.sm-card.sm-focus:fullscreen{position:fixed;inset:0;z-index:100;align-content:center;overflow:auto;height:100dvh;width:100vw;border:none;border-radius:0;background:radial-gradient(ellipse at 50% 40%,var(--sm-lift),var(--sm-bg))}
+main:has(.sky-full) .panel{transform-style:flat;animation:none;transform:none}
+@media(max-width:580px){.sky-nav{grid-template-columns:repeat(3,1fr)}.sm-bar{padding:8px;gap:5px}.sm-bar a{font-size:12px;gap:3px}.sky-grid .sm-card{padding:10px}}
+@media(max-width:430px){.sm-bar a{flex-direction:column;gap:4px;font-size:11px}.sky-scene small{max-width:56%}.sky-grid .sm-actions button{font-size:12px;padding:6px}}
+@media(prefers-reduced-motion:reduce){.sky-weather{display:none}}
+aside .sky-backdrop{position:absolute;inset:0;padding:0}
+.sky-backdrop .sky-scene{height:100%;border:none;border-radius:0;box-shadow:none}
+.sky-backdrop .sky-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(#231452d9,#5029839c 38%,transparent 65%);pointer-events:none}
+.sky-backdrop .sky-scene canvas{position:absolute;bottom:0;height:59%;z-index:1}
+.sky-backdrop .sky-scene :is(button,small){display:none}
+aside:has(.sky-backdrop) .relative{pointer-events:none}
+@media(max-width:760px){
+ .sky-backdrop .sky-scene canvas{height:100%;width:58%;right:0}
+ .sky-backdrop .sky-scene:after{background:linear-gradient(90deg,#311956e0,transparent)}
+ .sky-backdrop .sky-sun{right:3%;top:3%;width:7%}
+}

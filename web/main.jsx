@@ -18,7 +18,13 @@ import TaskPlanner from './TaskPlanner.jsx'
 import {stopUserPush,usePlannerReminders} from './planner-reminders'
 import TodayDashboard from './TodayDashboard.jsx'
 
-const signedInRoutes=['today','explore','friends','requests','blocked','alerts','member','messages','habits',
+import {useStudio,StudioBar,Focus,Rewards} from './Studio.jsx'
+import Circle from './FriendCircle.jsx'
+import Adventure,{AdventureLinks,BondReminder} from './Adventure'
+import {Goals,Memories} from './LifePages'
+import {SkyWeather,SkyBackdrop} from './SkyWeather'
+const adventures=['world','pet','bonds','arcade','memories','goals']
+const signedInRoutes=[...adventures,'focus','circle','rewards','today','explore','friends','requests','blocked','alerts','member','messages','habits',
  'feed','progress','leaderboard','challenges','analytics','planner']
 
 function Brand(){return <div className="flex items-center gap-2 font-black tracking-tight text-2xl"><Flame size={36} fill="#ffab72" color="#fff1d8"/>STREAKMATE</div>}
@@ -27,6 +33,7 @@ function App(){
  const [data,set]=useState({}),[busy,wait]=useState(true),[notice,say]=useState(''),[show,reveal]=useState(false),[photo,pick]=useState('')
  const {user,profile:p}=data
  const [route,target]=path.split('/')
+ const studio=useStudio(p?.id)
  const social=!!p&&(!route||signedInRoutes.includes(route))
  const chatVersion=useChatRefresh(p?.id,subscribeToChat)
  const plannerNotifications=usePlannerReminders(p?.id)
@@ -55,12 +62,16 @@ function App(){
  }
  const logout=()=>run(async()=>{await stopUserPush(user?.id);await api('logout');set({});go('')})
  const avatar=<div className="avatar">{photo||data.photo?<img src={photo||data.photo} alt="Profile"/>:(p?.display_name||user?.email)?.[0]?.toUpperCase()}</div>
+ if(page==='pet')return <main className="teddy-page"><Adventure key={p.id} id={p.id} page="pet"/></main>
  return <main className={social?'social-layout'+(page==='messages'?' chat-layout':''):undefined} onPointerMove={parallax}>
- <aside><Hero/><div className="relative"><Brand/><h1>Build habits.<br/>Share progress.<br/><span>Grow together.</span></h1></div></aside>
+ <aside>{p?<><SkyBackdrop id={p.id}><Hero/></SkyBackdrop><SkyWeather id={p.id}/></>:<Hero/>}<div className="relative"><Brand/><h1>Build habits.<br/>Share progress.<br/><span>Grow together.</span></h1></div></aside>
  <section><div key={page} className={'panel w-full '+(social?'max-w-[680px]':'max-w-[408px]')}>
  <div className="mobile mb-10"><Brand/></div>
+ {(social||page==='profile')&&<StudioBar state={studio}/>}
  {(social||page==='profile')&&<FriendsNav version={friendVersion} chatVersion={chatVersion} plannerUnread={plannerNotifications.inbox.unread}/>}
- {page==='today'?<TodayDashboard name={p.display_name} inbox={plannerNotifications.inbox} version={chatVersion}/>:page==='planner'?<TaskPlanner key={location.search} notifications={plannerNotifications}/>:page==='analytics'?<HabitAnalytics/>:page==='challenges'?<GroupChallenges key={path} challengeId={target} userId={user.id} version={chatVersion} onChange={()=>updateFriends(value=>value+1)}/>:page==='progress'?<ProgressCenter/>:page==='leaderboard'?<Leaderboard userId={user.id}/>:page==='feed'?<ActivityFeed key={path} postId={target} userId={user.id} version={chatVersion} onChange={()=>updateFriends(value=>value+1)}/>:page==='habits'?<HabitTracker/>:page==='messages'?<DirectChat peer={target} version={chatVersion} userId={user.id}/>:social?<Friends key={path} page={page} target={target} activityVersion={chatVersion} plannerAlerts={plannerNotifications.inbox.alerts} onChange={()=>updateFriends(value=>value+1)}/>:page==='profile'?<>
+ {social&&adventures.includes(page)&&<AdventureLinks page={page}/>}
+ {social&&<BondReminder id={p.id}/>}
+ {page==='goals'?<Goals key={p.id}/>:page==='memories'?<Memories key={p.id}/>:adventures.includes(page)?<Adventure key={path+p.id} id={p.id} peer={page==='world'?target:null} page={page}/>:page==='focus'?<Focus state={studio}/>:page==='circle'?<Circle id={p.id} state={studio}/>:page==='rewards'?<Rewards state={studio}/>:page==='today'?<TodayDashboard id={p.id} name={p.display_name} inbox={plannerNotifications.inbox} version={chatVersion}/>:page==='planner'?<TaskPlanner key={location.search} notifications={plannerNotifications}/>:page==='analytics'?<HabitAnalytics/>:page==='challenges'?<GroupChallenges key={path} challengeId={target} userId={user.id} version={chatVersion} onChange={()=>updateFriends(value=>value+1)}/>:page==='progress'?<ProgressCenter/>:page==='leaderboard'?<Leaderboard userId={user.id}/>:page==='feed'?<ActivityFeed key={path} postId={target} userId={user.id} version={chatVersion} onChange={()=>updateFriends(value=>value+1)}/>:page==='habits'?<HabitTracker/>:page==='messages'?<DirectChat peer={target} version={chatVersion} userId={user.id}/>:social?<Friends key={path} page={page} target={target} activityVersion={chatVersion} plannerAlerts={plannerNotifications.inbox.alerts} onChange={()=>updateFriends(value=>value+1)}/>:page==='profile'?<>
  <div className="flex items-center justify-between mb-7">{avatar}<button onClick={logout} className="flex items-center gap-2"><LogOut size={17}/> Sign out</button></div>
  <h2>{p.display_name}</h2><p>@{p.username}</p>
  <ProfileProgress/>

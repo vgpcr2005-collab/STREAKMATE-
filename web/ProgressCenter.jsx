@@ -1,3 +1,4 @@
+import {XP} from './Studio'
 import React,{useEffect,useState} from 'react'
 import {Link} from 'react-router-dom'
 import {Award,CalendarCheck,Check,ChevronLeft,ChevronRight,Compass,Flame,LockKeyhole,Sparkles,Target,Trophy,Zap} from 'lucide-react'
@@ -86,7 +87,7 @@ export function ProgressCenter(){
         <div className="level-info">
           <span className="level-title">Level {data.level} · {levelTitle(data.level)}</span>
           <strong>{number.format(data.xp)} XP</strong>
-          <progress value={data.progress} max={100} aria-label="Progress to next level"/>
+          <XP value={data.progress}/>
           <span>{100-data.progress} XP to level {data.level+1}</span>
         </div>
       </div>

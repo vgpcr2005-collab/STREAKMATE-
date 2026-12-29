@@ -44,3 +44,11 @@ Use two browser profiles so both accounts can stay signed in. Finish the profile
 4. Restart the local server or rebuild hosted staging. Open a supported browser on HTTPS or localhost and enable push reminders in Planner. Add a reminder a few minutes ahead, close the website tab, and check for a generic push notification opening Alerts. Hosting and actual push delivery require a working Supabase project.
 
 Local PGlite data stays on port 5173. Test accounts created on port 5174 belong to the staging Supabase project.
+
+## World, memories and personal goals
+
+Existing installations with Studio enabled can apply world.sql once. New installations get it through staging-sql.mjs. Only authenticated owners can read goal entries and photo proofs through the website. Friends can see island totals and shared streaks. Future letters are date-gated by the server and stored as ordinary private text.
+
+Use Today > Customize Today to choose widgets, weather and the optional draggable island backdrop. These preferences are saved per account on this browser. Friendship reminders appear inside the open website. Shared days use matching habit calendar dates. Shops, spins and daily gifts reset at midnight UTC. The XP ladder uses the current XP total, and purchases affect the available coin balance. Style unlocks use earnings before spending.
+
+Run node studio.test.mjs for isolated database checks. With the local server on port 5173, node today.test.mjs runs browser checks against a generated local test profile.
